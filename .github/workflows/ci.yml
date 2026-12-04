@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:content
+      - run: npm run test:search
+      - run: npm run test:db
+      - name: Build (modo demonstração, sem segredos)
+        run: npm run build
+      - run: npm run typecheck
+      - name: Inventário sincronizado
+        run: npm run docs:inventory && git diff --exit-code docs/02-inventario.md

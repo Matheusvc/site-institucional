@@ -1,0 +1,71 @@
+import type { OfficialSystem } from "@/lib/domain/types";
+import { URLS } from "./official";
+
+export const SYSTEMS: OfficialSystem[] = [
+  {
+    id: "portal-aluno",
+    name: "Portal do Aluno",
+    description: "Notas, boletos, requerimentos, rematrícula e relatórios acadêmicos.",
+    url: URLS.portalAluno,
+    icon: "graduation-cap",
+    origin: "aluno.ceuma.br › Área do Aluno",
+    loginHint: "Use o mesmo usuário e senha de sempre — o MEU CEUMA nunca pede essa senha.",
+  },
+  {
+    id: "ava",
+    name: "Ambientes AVA",
+    description: "Disciplinas presenciais, semipresenciais, graduação EaD e especialização EaD.",
+    url: "/servicos/ambientes-ava",
+    icon: "laptop",
+    origin: "aluno.ceuma.br › Ambientes AVA",
+  },
+  {
+    id: "pergamum",
+    name: "Pergamum",
+    description: "Pesquisa ao acervo, reservas, renovações e Minha Área Pergamum.",
+    url: URLS.pergamum,
+    icon: "library",
+    origin: "Institucional › Biblioteca",
+    loginHint: "Login com CPF e a senha do Portal do Aluno, segundo o FAQ oficial.",
+  },
+  {
+    id: "app",
+    name: "App Ceuma",
+    description: "Aplicativo oficial para Android e iOS.",
+    url: URLS.appCeuma,
+    icon: "smartphone",
+    origin: "aluno.ceuma.br › App Ceuma",
+  },
+  {
+    id: "agendamento",
+    name: "Agendamento",
+    description: "Agende atendimento presencial na Central.",
+    url: URLS.agendamento,
+    icon: "calendar-check",
+    origin: "aluno.ceuma.br › Agendamento",
+  },
+  {
+    id: "whatsapp",
+    name: "WhatsApp",
+    description: "Atendimento por mensagem.",
+    url: URLS.whatsapp,
+    icon: "message-circle",
+    origin: "aluno.ceuma.br › WhatsApp",
+  },
+  {
+    id: "central-contratante",
+    name: "Central do Contratante",
+    description: "Acesso do responsável financeiro pelo contrato.",
+    url: URLS.centralContratante,
+    icon: "receipt",
+    origin: "Institucional › Vestibular › Central do contratante",
+  },
+  {
+    id: "validacao",
+    name: "Validação de documentos",
+    description: "Confirme a autenticidade de documentos emitidos pela Ceuma.",
+    url: URLS.validacaoDocumentos,
+    icon: "file-check",
+    origin: "Institucional › Rodapé › Validação de docs.",
+  },
+];
